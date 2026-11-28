@@ -74,7 +74,7 @@ function AthiraHotelShell() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFF8ED] text-[#49352F]">
+    <div className="min-h-screen flex flex-col bg-[#FFFDF2] text-[#49352F]">
       {mapsQuotaExceeded && (
         <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
           <span>

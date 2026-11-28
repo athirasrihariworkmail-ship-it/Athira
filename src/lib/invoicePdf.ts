@@ -11,8 +11,8 @@ export function downloadInvoicePdf(invoice: InvoiceData): void {
   const margin = 44;
   let y = 48;
 
-  // Soft cream & pastel blush header band
-  doc.setFillColor(251, 229, 232); // #FBE5E8
+  // Soft cream & pastel yellow header band
+  doc.setFillColor(254, 245, 200); // #FEF5C8
   doc.rect(0, 0, pageWidth, 118, 'F');
 
   doc.setTextColor(73, 53, 47); // #49352F
@@ -30,7 +30,7 @@ export function downloadInvoicePdf(invoice: InvoiceData): void {
   // Tax Invoice Title (right side)
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(14);
-  doc.setTextColor(150, 75, 91); // #964B5B
+  doc.setTextColor(143, 98, 0); // #8F6200
   doc.text('TAX INVOICE', pageWidth - margin, y, { align: 'right' });
 
   doc.setFont('helvetica', 'normal');
@@ -53,14 +53,14 @@ export function downloadInvoicePdf(invoice: InvoiceData): void {
   y = 144;
 
   // Customer & Payment Info Two-Column Strip
-  doc.setDrawColor(244, 198, 207); // #F4C6CF
+  doc.setDrawColor(246, 226, 141); // #F6E28D
   doc.setLineWidth(1);
   doc.line(margin, y, pageWidth - margin, y);
   y += 20;
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10);
-  doc.setTextColor(150, 75, 91);
+  doc.setTextColor(143, 98, 0);
   doc.text('BILL TO', margin, y);
   doc.text('PAYMENT DETAILS', pageWidth / 2 + 20, y);
 
@@ -95,9 +95,9 @@ export function downloadInvoicePdf(invoice: InvoiceData): void {
   y += Math.max(addressLines.length * 12 + 46, 76);
 
   // Table Header
-  doc.setFillColor(255, 248, 237); // #FFF8ED
+  doc.setFillColor(255, 253, 242); // #FFFDF2
   doc.rect(margin, y, pageWidth - margin * 2, 26, 'F');
-  doc.setDrawColor(244, 198, 207);
+  doc.setDrawColor(246, 226, 141);
   doc.rect(margin, y, pageWidth - margin * 2, 26, 'S');
 
   doc.setFont('helvetica', 'bold');
@@ -118,7 +118,7 @@ export function downloadInvoicePdf(invoice: InvoiceData): void {
       doc.addPage();
       y = 50;
     }
-    doc.setDrawColor(244, 224, 228);
+    doc.setDrawColor(246, 232, 178);
     doc.line(margin, y + 24, pageWidth - margin, y + 24);
 
     doc.setTextColor(73, 53, 47);
@@ -144,7 +144,7 @@ export function downloadInvoicePdf(invoice: InvoiceData): void {
   const drawSummaryRow = (label: string, value: string, bold = false) => {
     doc.setFont('helvetica', bold ? 'bold' : 'normal');
     doc.setFontSize(bold ? 11 : 9.5);
-    doc.setTextColor(bold ? 150 : 73, bold ? 75 : 53, bold ? 91 : 47);
+    doc.setTextColor(bold ? 143 : 73, bold ? 98 : 53, bold ? 0 : 47);
     doc.text(label, summaryX, y);
     doc.text(value, valX, y, { align: 'right' });
     y += bold ? 22 : 17;
@@ -170,7 +170,7 @@ export function downloadInvoicePdf(invoice: InvoiceData): void {
       : formatCurrencyPdf(invoice.breakdown.deliveryFee)
   );
 
-  doc.setDrawColor(244, 198, 207);
+  doc.setDrawColor(246, 226, 141);
   doc.line(summaryX, y - 6, pageWidth - margin, y - 6);
   y += 8;
   drawSummaryRow(

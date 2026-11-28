@@ -49,9 +49,9 @@ export function MenuPage({
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#F4C6CF]">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#F6E28D]">
         <div className="space-y-2 max-w-xl">
-          <p className="text-xs font-medium text-[#964B5B]">
+          <p className="text-xs font-medium text-[#8F6200]">
             Athira Hotel Kitchen
           </p>
           <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#49352F] tracking-tight">
@@ -74,7 +74,7 @@ export function MenuPage({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search dosa, biryani, chai..."
             aria-label="Search food items"
-            className="w-full pl-10 pr-4 py-2.5 min-h-[44px] rounded-full bg-white border border-[#F4C6CF] text-sm text-[#49352F] placeholder:text-[#765C54]/70 focus:outline-2 focus:outline-[#964B5B]"
+            className="w-full pl-10 pr-4 py-2.5 min-h-[44px] rounded-full bg-white border border-[#F6E28D] text-sm text-[#49352F] placeholder:text-[#765C54]/70 focus:outline-2 focus:outline-[#8F6200]"
           />
         </div>
       </div>
@@ -96,8 +96,8 @@ export function MenuPage({
               onClick={() => setSelectedCategory(category)}
               className={`px-4 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 active
-                  ? 'bg-[#964B5B] text-white shadow-sm'
-                  : 'bg-white border border-[#F4C6CF] text-[#49352F] hover:bg-[#FBE5E8]'
+                  ? 'bg-[#8F6200] text-white shadow-sm'
+                  : 'bg-white border border-[#F6E28D] text-[#49352F] hover:bg-[#FEF5C8]'
               }`}
             >
               {category}
@@ -108,9 +108,9 @@ export function MenuPage({
 
       {/* Inline Cart Bar when items are in cart */}
       {totalCount > 0 && (
-        <div className="bg-[#FBE5E8] border border-[#F4C6CF] rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-[#FEF5C8] border border-[#F6E28D] rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3 text-sm text-[#49352F]">
-            <ShoppingBag className="w-4 h-4 text-[#964B5B]" aria-hidden="true" />
+            <ShoppingBag className="w-4 h-4 text-[#8F6200]" aria-hidden="true" />
             <span>
               <strong className="tabular-nums">{totalCount}</strong>{' '}
               {totalCount === 1 ? 'item' : 'items'} in your bag
@@ -124,7 +124,7 @@ export function MenuPage({
           <button
             type="button"
             onClick={() => onNavigate('order')}
-            className="inline-flex items-center gap-2 px-5 py-2 min-h-[40px] rounded-full bg-[#964B5B] text-white text-xs sm:text-sm font-medium hover:bg-[#7D3C4A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2 min-h-[40px] rounded-full bg-[#8F6200] text-white text-xs sm:text-sm font-medium hover:bg-[#744E00] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <span>Proceed to Order</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -144,19 +144,19 @@ export function MenuPage({
           {[1, 2, 3, 4, 5, 6].map((n) => (
             <div
               key={n}
-              className="bg-white border border-[#F4C6CF]/70 rounded-2xl overflow-hidden animate-pulse"
+              className="bg-white border border-[#F6E28D]/70 rounded-2xl overflow-hidden animate-pulse"
             >
-              <div className="h-52 bg-[#FBE5E8]/60" />
+              <div className="h-52 bg-[#FEF5C8]/60" />
               <div className="p-5 space-y-3">
-                <div className="h-4 w-28 bg-[#FBE5E8] rounded" />
-                <div className="h-5 w-3/4 bg-[#FBE5E8] rounded" />
-                <div className="h-4 w-full bg-[#FFF8ED] rounded" />
+                <div className="h-4 w-28 bg-[#FEF5C8] rounded" />
+                <div className="h-5 w-3/4 bg-[#FEF5C8] rounded" />
+                <div className="h-4 w-full bg-[#FFFDF2] rounded" />
               </div>
             </div>
           ))}
         </div>
       ) : filteredItems.length === 0 ? (
-        <div className="bg-white border border-[#F4C6CF] rounded-2xl p-10 text-center space-y-3">
+        <div className="bg-white border border-[#F6E28D] rounded-2xl p-10 text-center space-y-3">
           <p className="font-display text-xl text-[#49352F]">
             No matching dishes found
           </p>
@@ -169,7 +169,7 @@ export function MenuPage({
               setSelectedCategory('All');
               setSearchQuery('');
             }}
-            className="px-4 py-2 min-h-[40px] rounded-full bg-[#FBE5E8] text-sm font-medium text-[#49352F] hover:bg-[#F4C6CF] transition-colors cursor-pointer"
+            className="px-4 py-2 min-h-[40px] rounded-full bg-[#FEF5C8] text-sm font-medium text-[#49352F] hover:bg-[#F6E28D] transition-colors cursor-pointer"
           >
             Reset Filters
           </button>
@@ -181,7 +181,7 @@ export function MenuPage({
             return (
               <article
                 key={item.id}
-                className={`group bg-white border border-[#F4C6CF]/90 rounded-2xl overflow-hidden shadow-sm transition-all duration-200 flex flex-col ${
+                className={`group bg-white border border-[#F6E28D]/90 rounded-2xl overflow-hidden shadow-sm transition-all duration-200 flex flex-col ${
                   item.isAvailable
                     ? 'hover:-translate-y-0.5 hover:shadow-md'
                     : 'opacity-80'
@@ -205,7 +205,7 @@ export function MenuPage({
                         className={
                           item.isAvailable
                             ? 'text-[#3B6B4C] font-medium'
-                            : 'text-[#964B5B] font-medium'
+                            : 'text-[#8F6200] font-medium'
                         }
                       >
                         {item.isAvailable ? 'Available' : 'Unavailable'}
@@ -220,7 +220,7 @@ export function MenuPage({
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between pt-3 border-t border-[#F4C6CF]/50">
+                  <div className="flex items-center justify-between pt-3 border-t border-[#F6E28D]/50">
                     <span className="text-base font-semibold text-[#49352F] tabular-nums">
                       ₹{item.price}
                     </span>
@@ -233,18 +233,18 @@ export function MenuPage({
                       <button
                         type="button"
                         onClick={() => addItem(item)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-full bg-[#964B5B] text-white text-xs font-medium hover:bg-[#7D3C4A] transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-full bg-[#8F6200] text-white text-xs font-medium hover:bg-[#744E00] transition-colors cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Add to Cart</span>
                       </button>
                     ) : (
-                      <div className="inline-flex items-center gap-2 bg-[#FBE5E8] border border-[#F4C6CF] rounded-full p-1">
+                      <div className="inline-flex items-center gap-2 bg-[#FEF5C8] border border-[#F6E28D] rounded-full p-1">
                         <button
                           type="button"
                           onClick={() => updateQuantity(item.id, qty - 1)}
                           aria-label={`Decrease quantity of ${item.name}`}
-                          className="w-8 h-8 rounded-full bg-white text-[#49352F] flex items-center justify-center hover:bg-[#FFF8ED] transition-colors cursor-pointer"
+                          className="w-8 h-8 rounded-full bg-white text-[#49352F] flex items-center justify-center hover:bg-[#FFFDF2] transition-colors cursor-pointer"
                         >
                           <Minus className="w-3.5 h-3.5" />
                         </button>
@@ -255,7 +255,7 @@ export function MenuPage({
                           type="button"
                           onClick={() => updateQuantity(item.id, qty + 1)}
                           aria-label={`Increase quantity of ${item.name}`}
-                          className="w-8 h-8 rounded-full bg-[#964B5B] text-white flex items-center justify-center hover:bg-[#7D3C4A] transition-colors cursor-pointer"
+                          className="w-8 h-8 rounded-full bg-[#8F6200] text-white flex items-center justify-center hover:bg-[#744E00] transition-colors cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                         </button>

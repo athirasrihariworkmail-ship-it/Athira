@@ -21,11 +21,11 @@ export function InvoiceModal({ invoice, onClose }: InvoiceModalProps) {
       aria-modal="true"
       aria-labelledby="invoice-modal-title"
     >
-      <div className="bg-white border border-[#F4C6CF] rounded-2xl shadow-xl w-full max-w-2xl overflow-hidden my-auto">
+      <div className="bg-white border border-[#F6E28D] rounded-2xl shadow-xl w-full max-w-2xl overflow-hidden my-auto">
         {/* Header Bar */}
-        <div className="bg-[#FBE5E8] px-6 py-4 flex items-center justify-between border-b border-[#F4C6CF]">
+        <div className="bg-[#FEF5C8] px-6 py-4 flex items-center justify-between border-b border-[#F6E28D]">
           <div className="flex items-center gap-2.5">
-            <FileText className="w-5 h-5 text-[#964B5B]" aria-hidden="true" />
+            <FileText className="w-5 h-5 text-[#8F6200]" aria-hidden="true" />
             <h2
               id="invoice-modal-title"
               className="font-display text-lg font-semibold text-[#49352F]"
@@ -37,7 +37,7 @@ export function InvoiceModal({ invoice, onClose }: InvoiceModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close invoice"
-            className="w-9 h-9 rounded-full flex items-center justify-center text-[#49352F] hover:bg-[#F4C6CF]/50 transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-[#49352F] hover:bg-[#F6E28D]/50 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -45,7 +45,7 @@ export function InvoiceModal({ invoice, onClose }: InvoiceModalProps) {
 
         {/* Printable Invoice Body */}
         <div className="p-6 sm:p-8 space-y-6 text-sm text-[#49352F] max-h-[75vh] overflow-y-auto">
-          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[#F4C6CF]/70">
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[#F6E28D]/70">
             <div>
               <h3 className="font-display text-2xl font-semibold text-[#49352F]">
                 {invoice.hotel.name}
@@ -59,7 +59,7 @@ export function InvoiceModal({ invoice, onClose }: InvoiceModalProps) {
               <p className="text-xs text-[#765C54] mt-0.5">{invoice.hotel.address}</p>
             </div>
             <div className="sm:text-right space-y-1 text-xs">
-              <p className="font-semibold text-[#964B5B]">Official Tax Invoice</p>
+              <p className="font-semibold text-[#8F6200]">Official Tax Invoice</p>
               <p className="font-mono text-[#49352F]">{invoice.invoiceNumber}</p>
               <p className="text-[#765C54]">
                 Order ID: <span className="font-mono text-[#49352F]">{invoice.orderCode}</span>
@@ -70,7 +70,7 @@ export function InvoiceModal({ invoice, onClose }: InvoiceModalProps) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div className="space-y-1">
-              <p className="text-xs font-semibold text-[#964B5B]">Billed To</p>
+              <p className="text-xs font-semibold text-[#8F6200]">Billed To</p>
               <p className="font-semibold text-[#49352F]">{invoice.customer.name}</p>
               <p className="text-xs text-[#765C54] tabular-nums">
                 {invoice.customer.phone} · {invoice.customer.email}
@@ -80,7 +80,7 @@ export function InvoiceModal({ invoice, onClose }: InvoiceModalProps) {
               </p>
             </div>
             <div className="space-y-1 sm:text-right">
-              <p className="text-xs font-semibold text-[#964B5B]">Payment Summary</p>
+              <p className="text-xs font-semibold text-[#8F6200]">Payment Summary</p>
               <p className="text-xs text-[#49352F]">
                 Method:{' '}
                 <span className="font-medium">
@@ -91,7 +91,7 @@ export function InvoiceModal({ invoice, onClose }: InvoiceModalProps) {
               </p>
               <p className="text-xs text-[#49352F]">
                 Payment Status:{' '}
-                <span className="font-semibold text-[#964B5B]">
+                <span className="font-semibold text-[#8F6200]">
                   {invoice.payment.status}
                 </span>
               </p>
@@ -107,17 +107,17 @@ export function InvoiceModal({ invoice, onClose }: InvoiceModalProps) {
           </div>
 
           {/* Itemized Table */}
-          <div className="border border-[#F4C6CF]/80 rounded-xl overflow-hidden">
+          <div className="border border-[#F6E28D]/80 rounded-xl overflow-hidden">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#FFF8ED] text-xs text-[#765C54] border-b border-[#F4C6CF]/80">
+                <tr className="bg-[#FFFDF2] text-xs text-[#765C54] border-b border-[#F6E28D]/80">
                   <th className="py-2.5 px-4 font-medium">Item</th>
                   <th className="py-2.5 px-3 font-medium text-right">Qty</th>
                   <th className="py-2.5 px-3 font-medium text-right">Price</th>
                   <th className="py-2.5 px-4 font-medium text-right">Amount</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F4C6CF]/50">
+              <tbody className="divide-y divide-[#F6E28D]/50">
                 {invoice.items.map((item, idx) => (
                   <tr key={`${item.name}-${idx}`}>
                     <td className="py-2.5 px-4 font-medium text-[#49352F]">
@@ -173,7 +173,7 @@ export function InvoiceModal({ invoice, onClose }: InvoiceModalProps) {
                     : `₹${invoice.breakdown.deliveryFee.toFixed(2)}`}
                 </span>
               </div>
-              <div className="pt-2 border-t border-[#F4C6CF] flex justify-between text-base font-semibold text-[#964B5B]">
+              <div className="pt-2 border-t border-[#F6E28D] flex justify-between text-base font-semibold text-[#8F6200]">
                 <span>Total Payable</span>
                 <span className="tabular-nums">
                   ₹{invoice.breakdown.totalPayable.toFixed(2)}
@@ -184,11 +184,11 @@ export function InvoiceModal({ invoice, onClose }: InvoiceModalProps) {
         </div>
 
         {/* Actions */}
-        <div className="px-6 py-4 bg-[#FFF8ED] border-t border-[#F4C6CF] flex flex-wrap items-center justify-end gap-3">
+        <div className="px-6 py-4 bg-[#FFFDF2] border-t border-[#F6E28D] flex flex-wrap items-center justify-end gap-3">
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-full border border-[#C77989] text-[#49352F] text-sm font-medium hover:bg-[#FBE5E8] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-full border border-[#D4A12A] text-[#49352F] text-sm font-medium hover:bg-[#FEF5C8] transition-colors cursor-pointer"
           >
             <Printer className="w-4 h-4" aria-hidden="true" />
             <span>Print</span>
@@ -196,7 +196,7 @@ export function InvoiceModal({ invoice, onClose }: InvoiceModalProps) {
           <button
             type="button"
             onClick={() => downloadInvoicePdf(invoice)}
-            className="inline-flex items-center gap-2 px-5 py-2 min-h-[40px] rounded-full bg-[#964B5B] text-white text-sm font-medium hover:bg-[#7D3C4A] transition-colors shadow-sm cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2 min-h-[40px] rounded-full bg-[#8F6200] text-white text-sm font-medium hover:bg-[#744E00] transition-colors shadow-sm cursor-pointer"
           >
             <Download className="w-4 h-4" aria-hidden="true" />
             <span>Download Invoice</span>

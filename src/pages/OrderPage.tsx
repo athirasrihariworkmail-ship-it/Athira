@@ -259,9 +259,9 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Header & Tabs */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#F4C6CF]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#F6E28D]">
         <div className="space-y-1.5">
-          <p className="text-xs font-medium text-[#964B5B]">
+          <p className="text-xs font-medium text-[#8F6200]">
             Online Ordering &amp; Billing
           </p>
           <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#49352F] tracking-tight">
@@ -269,14 +269,14 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
           </h1>
         </div>
 
-        <div className="inline-flex items-center p-1 bg-[#FBE5E8] border border-[#F4C6CF] rounded-full self-start">
+        <div className="inline-flex items-center p-1 bg-[#FEF5C8] border border-[#F6E28D] rounded-full self-start">
           <button
             type="button"
             onClick={() => setActiveTab('checkout')}
             className={`px-4 py-2 min-h-[38px] rounded-full text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeTab === 'checkout'
-                ? 'bg-white text-[#964B5B] shadow-xs'
-                : 'text-[#49352F] hover:text-[#964B5B]'
+                ? 'bg-white text-[#8F6200] shadow-xs'
+                : 'text-[#49352F] hover:text-[#8F6200]'
             }`}
           >
             Cart &amp; Checkout
@@ -286,8 +286,8 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
             onClick={() => setActiveTab('history')}
             className={`px-4 py-2 min-h-[38px] rounded-full text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeTab === 'history'
-                ? 'bg-white text-[#964B5B] shadow-xs'
-                : 'text-[#49352F] hover:text-[#964B5B]'
+                ? 'bg-white text-[#8F6200] shadow-xs'
+                : 'text-[#49352F] hover:text-[#8F6200]'
             }`}
           >
             Order History ({combinedHistory.length})
@@ -296,7 +296,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
       </div>
 
       {paymentNotice && (
-        <div className="bg-[#FBE5E8] border border-[#C77989] rounded-2xl px-5 py-3.5 text-sm text-[#49352F]">
+        <div className="bg-[#FEF5C8] border border-[#D4A12A] rounded-2xl px-5 py-3.5 text-sm text-[#49352F]">
           {paymentNotice}
         </div>
       )}
@@ -304,13 +304,13 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
       {activeTab === 'checkout' ? (
         confirmedOrder ? (
           /* Order Confirmation Card */
-          <div className="bg-white border border-[#F4C6CF] rounded-3xl p-8 shadow-sm max-w-2xl mx-auto space-y-6">
+          <div className="bg-white border border-[#F6E28D] rounded-3xl p-8 shadow-sm max-w-2xl mx-auto space-y-6">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-full bg-[#FBE5E8] text-[#964B5B] flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-full bg-[#FEF5C8] text-[#8F6200] flex items-center justify-center shrink-0">
                 <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
               </div>
               <div className="space-y-1">
-                <p className="text-xs font-medium text-[#964B5B]">
+                <p className="text-xs font-medium text-[#8F6200]">
                   Order Confirmed
                 </p>
                 <h2 className="font-display text-2xl font-semibold text-[#49352F]">
@@ -326,7 +326,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-2xl bg-[#FFF8ED] border border-[#F4C6CF]/80 text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-2xl bg-[#FFFDF2] border border-[#F6E28D]/80 text-xs">
               <div>
                 <p className="text-[#765C54]">Order ID</p>
                 <p className="font-mono font-semibold text-[#49352F] mt-0.5">
@@ -341,7 +341,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
               </div>
               <div>
                 <p className="text-[#765C54]">Payment</p>
-                <p className="font-semibold text-[#964B5B] mt-0.5">
+                <p className="font-semibold text-[#8F6200] mt-0.5">
                   {confirmedOrder.paymentMethod} · {confirmedOrder.paymentStatus}
                 </p>
               </div>
@@ -358,7 +358,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
                 type="button"
                 onClick={() => handleOpenInvoice(confirmedOrder)}
                 disabled={invoiceLoadingId === confirmedOrder.id}
-                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full bg-[#964B5B] text-white text-sm font-medium hover:bg-[#7D3C4A] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full bg-[#8F6200] text-white text-sm font-medium hover:bg-[#744E00] transition-colors cursor-pointer"
               >
                 <FileText className="w-4 h-4" aria-hidden="true" />
                 <span>
@@ -373,7 +373,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
                   setConfirmedOrder(null);
                   setActiveTab('history');
                 }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full border border-[#F4C6CF] text-sm font-medium text-[#49352F] hover:bg-[#FBE5E8] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full border border-[#F6E28D] text-sm font-medium text-[#49352F] hover:bg-[#FEF5C8] transition-colors cursor-pointer"
               >
                 <span>Track Order Status</span>
               </button>
@@ -383,7 +383,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
                   setConfirmedOrder(null);
                   onNavigate('menu');
                 }}
-                className="text-sm font-medium text-[#964B5B] hover:underline px-2 cursor-pointer"
+                className="text-sm font-medium text-[#8F6200] hover:underline px-2 cursor-pointer"
               >
                 Order More Dishes
               </button>
@@ -391,8 +391,8 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
           </div>
         ) : items.length === 0 ? (
           /* Empty Cart State with Quick-Add */
-          <div className="bg-white border border-[#F4C6CF] rounded-3xl p-8 sm:p-12 text-center space-y-6">
-            <div className="w-14 h-14 rounded-full bg-[#FBE5E8] text-[#964B5B] flex items-center justify-center mx-auto">
+          <div className="bg-white border border-[#F6E28D] rounded-3xl p-8 sm:p-12 text-center space-y-6">
+            <div className="w-14 h-14 rounded-full bg-[#FEF5C8] text-[#8F6200] flex items-center justify-center mx-auto">
               <ShoppingBag className="w-6 h-6" aria-hidden="true" />
             </div>
             <div className="space-y-2 max-w-md mx-auto">
@@ -407,22 +407,22 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('menu')}
-                className="px-6 py-2.5 min-h-[44px] rounded-full bg-[#964B5B] text-white text-sm font-medium hover:bg-[#7D3C4A] transition-colors cursor-pointer"
+                className="px-6 py-2.5 min-h-[44px] rounded-full bg-[#8F6200] text-white text-sm font-medium hover:bg-[#744E00] transition-colors cursor-pointer"
               >
                 Browse Full Menu
               </button>
             </div>
 
             {quickAddDishes.length > 0 && (
-              <div className="pt-6 border-t border-[#F4C6CF]/70 text-left space-y-4">
-                <p className="text-xs font-semibold text-[#964B5B] text-center">
+              <div className="pt-6 border-t border-[#F6E28D]/70 text-left space-y-4">
+                <p className="text-xs font-semibold text-[#8F6200] text-center">
                   Quick Add Popular Selections
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {quickAddDishes.map((dish) => (
                     <div
                       key={dish.id}
-                      className="border border-[#F4C6CF] rounded-2xl p-4 bg-[#FFF8ED]/70 flex items-center justify-between gap-3"
+                      className="border border-[#F6E28D] rounded-2xl p-4 bg-[#FFFDF2]/70 flex items-center justify-between gap-3"
                     >
                       <div className="min-w-0">
                         <p className="font-medium text-sm text-[#49352F] truncate">
@@ -435,7 +435,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
                       <button
                         type="button"
                         onClick={() => addItem(dish)}
-                        className="px-3.5 py-2 min-h-[38px] rounded-full bg-[#964B5B] text-white text-xs font-medium hover:bg-[#7D3C4A] shrink-0 cursor-pointer"
+                        className="px-3.5 py-2 min-h-[38px] rounded-full bg-[#8F6200] text-white text-xs font-medium hover:bg-[#744E00] shrink-0 cursor-pointer"
                       >
                         Add
                       </button>
@@ -450,7 +450,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left: Cart Items & Bill Breakdown */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="bg-white border border-[#F4C6CF] rounded-2xl p-6 shadow-sm space-y-5">
+              <div className="bg-white border border-[#F6E28D] rounded-2xl p-6 shadow-sm space-y-5">
                 <div className="flex items-center justify-between">
                   <h2 className="font-display text-xl font-semibold text-[#49352F]">
                     Selected Items
@@ -458,13 +458,13 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate('menu')}
-                    className="text-xs font-medium text-[#964B5B] hover:underline cursor-pointer"
+                    className="text-xs font-medium text-[#8F6200] hover:underline cursor-pointer"
                   >
                     + Add More
                   </button>
                 </div>
 
-                <ul className="divide-y divide-[#F4C6CF]/60">
+                <ul className="divide-y divide-[#F6E28D]/60">
                   {items.map(({ menuItem, quantity }) => (
                     <li
                       key={menuItem.id}
@@ -480,14 +480,14 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
                       </div>
 
                       <div className="flex items-center gap-2.5 shrink-0">
-                        <div className="inline-flex items-center gap-1.5 bg-[#FBE5E8] border border-[#F4C6CF] rounded-full p-0.5">
+                        <div className="inline-flex items-center gap-1.5 bg-[#FEF5C8] border border-[#F6E28D] rounded-full p-0.5">
                           <button
                             type="button"
                             onClick={() =>
                               updateQuantity(menuItem.id, quantity - 1)
                             }
                             aria-label={`Decrease quantity of ${menuItem.name}`}
-                            className="w-7 h-7 rounded-full bg-white text-[#49352F] flex items-center justify-center hover:bg-[#FFF8ED] cursor-pointer"
+                            className="w-7 h-7 rounded-full bg-white text-[#49352F] flex items-center justify-center hover:bg-[#FFFDF2] cursor-pointer"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
@@ -500,7 +500,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
                               updateQuantity(menuItem.id, quantity + 1)
                             }
                             aria-label={`Increase quantity of ${menuItem.name}`}
-                            className="w-7 h-7 rounded-full bg-[#964B5B] text-white flex items-center justify-center hover:bg-[#7D3C4A] cursor-pointer"
+                            className="w-7 h-7 rounded-full bg-[#8F6200] text-white flex items-center justify-center hover:bg-[#744E00] cursor-pointer"
                           >
                             <Plus className="w-3 h-3" />
                           </button>
@@ -524,7 +524,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
                 </ul>
 
                 {/* Bill Breakdown */}
-                <div className="pt-4 border-t border-[#F4C6CF] space-y-2 text-sm">
+                <div className="pt-4 border-t border-[#F6E28D] space-y-2 text-sm">
                   <div className="flex justify-between text-[#765C54]">
                     <span>Item Subtotal</span>
                     <span className="tabular-nums text-[#49352F] font-medium">
@@ -553,7 +553,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
                         : `₹${deliveryFee.toFixed(2)}`}
                     </span>
                   </div>
-                  <div className="pt-3 border-t border-[#F4C6CF] flex justify-between text-lg font-semibold text-[#964B5B]">
+                  <div className="pt-3 border-t border-[#F6E28D] flex justify-between text-lg font-semibold text-[#8F6200]">
                     <span>Total Bill Amount</span>
                     <span className="tabular-nums">
                       ₹{grandTotal.toFixed(2)}
@@ -566,7 +566,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
             {/* Right: Customer Information & Payment Selection */}
             <form
               onSubmit={handlePlaceOrder}
-              className="lg:col-span-7 bg-white border border-[#F4C6CF] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6"
+              className="lg:col-span-7 bg-white border border-[#F6E28D] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6"
             >
               <div className="space-y-1">
                 <h2 className="font-display text-2xl font-semibold text-[#49352F]">
@@ -592,7 +592,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="Full name"
-                    className="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl border border-[#F4C6CF] bg-[#FFFDF9] text-sm text-[#49352F] focus:outline-2 focus:outline-[#964B5B]"
+                    className="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl border border-[#F6E28D] bg-[#FFFDF9] text-sm text-[#49352F] focus:outline-2 focus:outline-[#8F6200]"
                   />
                 </div>
 
@@ -610,7 +610,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
                     placeholder="e.g. 9876543210"
-                    className="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl border border-[#F4C6CF] bg-[#FFFDF9] text-sm text-[#49352F] tabular-nums focus:outline-2 focus:outline-[#964B5B]"
+                    className="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl border border-[#F6E28D] bg-[#FFFDF9] text-sm text-[#49352F] tabular-nums focus:outline-2 focus:outline-[#8F6200]"
                   />
                 </div>
               </div>
@@ -629,7 +629,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
                   value={customerEmail}
                   onChange={(e) => setCustomerEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl border border-[#F4C6CF] bg-[#FFFDF9] text-sm text-[#49352F] focus:outline-2 focus:outline-[#964B5B]"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl border border-[#F6E28D] bg-[#FFFDF9] text-sm text-[#49352F] focus:outline-2 focus:outline-[#8F6200]"
                 />
               </div>
 
@@ -647,7 +647,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
                   value={deliveryAddress}
                   onChange={(e) => setDeliveryAddress(e.target.value)}
                   placeholder="Door no, street name, landmark, city & pincode"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#F4C6CF] bg-[#FFFDF9] text-sm text-[#49352F] focus:outline-2 focus:outline-[#964B5B]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#F6E28D] bg-[#FFFDF9] text-sm text-[#49352F] focus:outline-2 focus:outline-[#8F6200]"
                 />
               </div>
 
@@ -664,7 +664,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="e.g. Less spicy, extra chutney"
-                  className="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl border border-[#F4C6CF] bg-[#FFFDF9] text-sm text-[#49352F] focus:outline-2 focus:outline-[#964B5B]"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl border border-[#F6E28D] bg-[#FFFDF9] text-sm text-[#49352F] focus:outline-2 focus:outline-[#8F6200]"
                 />
               </div>
 
@@ -679,13 +679,13 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
                     onClick={() => setPaymentMethod('RAZORPAY')}
                     className={`p-4 rounded-2xl border text-left transition-colors cursor-pointer ${
                       paymentMethod === 'RAZORPAY'
-                        ? 'bg-[#FBE5E8] border-[#964B5B]'
-                        : 'bg-[#FFFDF9] border-[#F4C6CF] hover:bg-[#FFF8ED]'
+                        ? 'bg-[#FEF5C8] border-[#8F6200]'
+                        : 'bg-[#FFFDF9] border-[#F6E28D] hover:bg-[#FFFDF2]'
                     }`}
                   >
                     <div className="flex items-center gap-2 font-semibold text-sm text-[#49352F]">
                       <CreditCard
-                        className="w-4 h-4 text-[#964B5B]"
+                        className="w-4 h-4 text-[#8F6200]"
                         aria-hidden="true"
                       />
                       <span>Online Payment (Razorpay)</span>
@@ -700,13 +700,13 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
                     onClick={() => setPaymentMethod('COD')}
                     className={`p-4 rounded-2xl border text-left transition-colors cursor-pointer ${
                       paymentMethod === 'COD'
-                        ? 'bg-[#FBE5E8] border-[#964B5B]'
-                        : 'bg-[#FFFDF9] border-[#F4C6CF] hover:bg-[#FFF8ED]'
+                        ? 'bg-[#FEF5C8] border-[#8F6200]'
+                        : 'bg-[#FFFDF9] border-[#F6E28D] hover:bg-[#FFFDF2]'
                     }`}
                   >
                     <div className="flex items-center gap-2 font-semibold text-sm text-[#49352F]">
                       <Truck
-                        className="w-4 h-4 text-[#964B5B]"
+                        className="w-4 h-4 text-[#8F6200]"
                         aria-hidden="true"
                       />
                       <span>Cash on Delivery</span>
@@ -727,7 +727,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-3.5 px-6 min-h-[46px] rounded-full bg-[#964B5B] text-white text-sm font-semibold shadow-sm hover:bg-[#7D3C4A] disabled:opacity-60 transition-colors cursor-pointer"
+                className="w-full py-3.5 px-6 min-h-[46px] rounded-full bg-[#8F6200] text-white text-sm font-semibold shadow-sm hover:bg-[#744E00] disabled:opacity-60 transition-colors cursor-pointer"
               >
                 {submitting
                   ? 'Placing Order...'
@@ -742,7 +742,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
         /* Order History & Status Tab */
         <div className="space-y-6">
           {!user && (
-            <div className="bg-[#FBE5E8]/60 border border-[#F4C6CF] rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="bg-[#FEF5C8]/60 border border-[#F6E28D] rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
                 <p className="font-semibold text-sm text-[#49352F]">
                   Sign in with Google to view all your saved orders across sessions
@@ -754,7 +754,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
               <button
                 type="button"
                 onClick={() => signInWithGoogle()}
-                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[40px] rounded-full bg-[#964B5B] text-white text-xs sm:text-sm font-medium hover:bg-[#7D3C4A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[40px] rounded-full bg-[#8F6200] text-white text-xs sm:text-sm font-medium hover:bg-[#744E00] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <LogIn className="w-4 h-4" aria-hidden="true" />
                 <span>Sign in with Google</span>
@@ -769,13 +769,13 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
           )}
 
           {historyLoading ? (
-            <div className="bg-white border border-[#F4C6CF] rounded-2xl p-8 text-center text-sm text-[#765C54]">
+            <div className="bg-white border border-[#F6E28D] rounded-2xl p-8 text-center text-sm text-[#765C54]">
               Loading your order history...
             </div>
           ) : combinedHistory.length === 0 ? (
-            <div className="bg-white border border-[#F4C6CF] rounded-2xl p-10 text-center space-y-3">
+            <div className="bg-white border border-[#F6E28D] rounded-2xl p-10 text-center space-y-3">
               <Clock
-                className="w-8 h-8 text-[#964B5B] mx-auto"
+                className="w-8 h-8 text-[#8F6200] mx-auto"
                 aria-hidden="true"
               />
               <p className="font-display text-xl text-[#49352F]">
@@ -790,9 +790,9 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
               {combinedHistory.map((order) => (
                 <article
                   key={order.id}
-                  className="bg-white border border-[#F4C6CF] rounded-2xl p-6 shadow-sm space-y-4"
+                  className="bg-white border border-[#F6E28D] rounded-2xl p-6 shadow-sm space-y-4"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#F4C6CF]/60">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#F6E28D]/60">
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2 text-xs text-[#765C54]">
                         <span className="font-mono font-semibold text-sm text-[#49352F]">
@@ -806,7 +806,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
                           })}
                         </span>
                         <span aria-hidden="true">·</span>
-                        <span className="font-medium text-[#964B5B]">
+                        <span className="font-medium text-[#8F6200]">
                           {order.paymentMethod} ({order.paymentStatus})
                         </span>
                       </div>
@@ -824,7 +824,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
                           <button
                             type="button"
                             onClick={() => handleRetryPayment(order)}
-                            className="px-4 py-2 min-h-[38px] rounded-full bg-[#964B5B] text-white text-xs font-medium hover:bg-[#7D3C4A] transition-colors cursor-pointer"
+                            className="px-4 py-2 min-h-[38px] rounded-full bg-[#8F6200] text-white text-xs font-medium hover:bg-[#744E00] transition-colors cursor-pointer"
                           >
                             Pay Now
                           </button>
@@ -833,9 +833,9 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
                         type="button"
                         onClick={() => handleOpenInvoice(order)}
                         disabled={invoiceLoadingId === order.id}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[38px] rounded-full bg-[#FBE5E8] border border-[#F4C6CF] text-xs font-medium text-[#49352F] hover:bg-[#F4C6CF]/70 transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[38px] rounded-full bg-[#FEF5C8] border border-[#F6E28D] text-xs font-medium text-[#49352F] hover:bg-[#F6E28D]/70 transition-colors cursor-pointer"
                       >
-                        <FileText className="w-3.5 h-3.5 text-[#964B5B]" aria-hidden="true" />
+                        <FileText className="w-3.5 h-3.5 text-[#8F6200]" aria-hidden="true" />
                         <span>
                           {invoiceLoadingId === order.id
                             ? 'Loading...'
@@ -866,7 +866,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
                               e.target.value as OrderStatus
                             )
                           }
-                          className="px-3 py-1.5 rounded-full border border-[#F4C6CF] bg-[#FFF8ED] text-xs font-medium text-[#49352F] focus:outline-2 focus:outline-[#964B5B] cursor-pointer"
+                          className="px-3 py-1.5 rounded-full border border-[#F6E28D] bg-[#FFFDF2] text-xs font-medium text-[#49352F] focus:outline-2 focus:outline-[#8F6200] cursor-pointer"
                         >
                           {ORDER_STATUS_OPTIONS.map((opt) => (
                             <option key={opt.value} value={opt.value}>
@@ -875,7 +875,7 @@ export function OrderPage({ menuItems, onNavigate }: OrderPageProps) {
                           ))}
                         </select>
                       ) : (
-                        <span className="text-xs font-semibold text-[#964B5B]">
+                        <span className="text-xs font-semibold text-[#8F6200]">
                           {order.orderStatus.replace(/_/g, ' ')}
                         </span>
                       )}

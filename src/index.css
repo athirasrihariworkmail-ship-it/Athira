@@ -5,12 +5,12 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-cream: #FFF8ED;
+  --color-cream: #FFFDF2;
   --color-cream-soft: #FFFDF9;
-  --color-blush: #F4C6CF;
-  --color-blush-light: #FBE5E8;
-  --color-rose-accent: #C77989;
-  --color-rose-deep: #964B5B;
+  --color-blush: #F6E28D;
+  --color-blush-light: #FEF5C8;
+  --color-rose-accent: #D4A12A;
+  --color-rose-deep: #8F6200;
   --color-espresso: #49352F;
   --color-espresso-muted: #765C54;
 }
@@ -18,7 +18,7 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #FFF8ED;
+    background-color: #FFFDF2;
     color: #49352F;
     scroll-behavior: smooth;
   }

@@ -39,7 +39,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       {/* Intro Split */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
         <div className="lg:col-span-6 flex flex-col justify-center space-y-5">
-          <p className="text-xs font-medium text-[#964B5B]">
+          <p className="text-xs font-medium text-[#8F6200]">
             Welcome to Athira Hotel
           </p>
           <h1
@@ -58,7 +58,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             <button
               type="button"
               onClick={() => onNavigate('menu')}
-              className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-[#964B5B] text-white text-sm font-medium hover:bg-[#7D3C4A] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-[#8F6200] text-white text-sm font-medium hover:bg-[#744E00] transition-colors cursor-pointer"
             >
               <span>Explore Our Menu</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -66,17 +66,17 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             <button
               type="button"
               onClick={() => onNavigate('contact')}
-              className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-white border border-[#F4C6CF] text-sm font-medium text-[#49352F] hover:bg-[#FBE5E8] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-white border border-[#F6E28D] text-sm font-medium text-[#49352F] hover:bg-[#FEF5C8] transition-colors cursor-pointer"
             >
               <span>Visit or Contact Us</span>
             </button>
           </div>
         </div>
 
-        <div className="lg:col-span-6 rounded-3xl overflow-hidden border border-[#F4C6CF] shadow-sm min-h-[340px]">
+        <div className="lg:col-span-6 rounded-3xl overflow-hidden border border-[#F6E28D] shadow-sm min-h-[340px]">
           <img
             src="/src/assets/images/about_athira_dining_1795870786417.jpg"
-            alt="Warm pastel pink and cream dining space at Athira Hotel"
+            alt="Warm pastel yellow and cream dining space at Athira Hotel"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover"
           />
@@ -84,7 +84,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       {/* Our Story & Quality Commitment */}
-      <section className="bg-white border border-[#F4C6CF] rounded-3xl p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <section className="bg-white border border-[#F6E28D] rounded-3xl p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         <div className="lg:col-span-5 rounded-2xl overflow-hidden min-h-[260px]">
           <img
             src="/src/assets/images/dish_breakfast_dosa_1795870785073.jpg"
@@ -94,7 +94,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           />
         </div>
         <div className="lg:col-span-7 flex flex-col justify-center space-y-4">
-          <p className="text-xs font-medium text-[#964B5B]">Our Story</p>
+          <p className="text-xs font-medium text-[#8F6200]">Our Story</p>
           <h2 className="font-display text-3xl font-semibold text-[#49352F] tracking-tight">
             From Family Kitchen Notes to Your Table
           </h2>
@@ -110,7 +110,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       {/* Mission & Values */}
       <section className="space-y-8">
         <div className="space-y-2 max-w-xl">
-          <p className="text-xs font-medium text-[#964B5B]">
+          <p className="text-xs font-medium text-[#8F6200]">
             Mission &amp; Values
           </p>
           <h2 className="font-display text-3xl font-semibold text-[#49352F] tracking-tight">
@@ -124,9 +124,9 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             return (
               <div
                 key={val.title}
-                className="bg-white border border-[#F4C6CF] rounded-2xl p-6 shadow-sm space-y-3"
+                className="bg-white border border-[#F6E28D] rounded-2xl p-6 shadow-sm space-y-3"
               >
-                <div className="w-10 h-10 rounded-full bg-[#FBE5E8] text-[#964B5B] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full bg-[#FEF5C8] text-[#8F6200] flex items-center justify-center">
                   <Icon className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <h3 className="font-display text-xl font-semibold text-[#49352F]">

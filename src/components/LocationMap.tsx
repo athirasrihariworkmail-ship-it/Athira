@@ -34,9 +34,9 @@ function HotelMarker({
         title="Athira Hotel"
       >
         <Pin
-          background="#964B5B"
+          background="#8F6200"
           borderColor="#49352F"
-          glyphColor="#FFF8ED"
+          glyphColor="#FFFDF2"
           scale={1.2}
         />
       </AdvancedMarker>
@@ -110,11 +110,11 @@ export function LocationMap({ location, onLocationUpdated }: LocationMapProps) {
   )}`;
 
   return (
-    <div className="bg-white border border-[#F4C6CF] rounded-2xl overflow-hidden shadow-sm">
-      <div className="px-6 py-4 bg-[#FFF8ED] border-b border-[#F4C6CF] flex flex-wrap items-center justify-between gap-3">
+    <div className="bg-white border border-[#F6E28D] rounded-2xl overflow-hidden shadow-sm">
+      <div className="px-6 py-4 bg-[#FFFDF2] border-b border-[#F6E28D] flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-0.5">
           <div className="flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-[#964B5B]" aria-hidden="true" />
+            <MapPin className="w-4 h-4 text-[#8F6200]" aria-hidden="true" />
             <h3 className="font-display text-lg font-semibold text-[#49352F]">
               Location & Directions
             </h3>
@@ -130,7 +130,7 @@ export function LocationMap({ location, onLocationUpdated }: LocationMapProps) {
           <button
             type="button"
             onClick={() => setEditing((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-full border border-[#F4C6CF] text-xs font-medium text-[#49352F] hover:bg-[#FBE5E8] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-full border border-[#F6E28D] text-xs font-medium text-[#49352F] hover:bg-[#FEF5C8] transition-colors cursor-pointer"
           >
             <Edit3 className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{editing ? 'Cancel' : 'Configure Address'}</span>
@@ -139,7 +139,7 @@ export function LocationMap({ location, onLocationUpdated }: LocationMapProps) {
             href={directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-full bg-[#964B5B] text-white text-xs font-medium hover:bg-[#7D3C4A] transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-full bg-[#8F6200] text-white text-xs font-medium hover:bg-[#744E00] transition-colors"
           >
             <span>Open in Maps</span>
             <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -150,7 +150,7 @@ export function LocationMap({ location, onLocationUpdated }: LocationMapProps) {
       {editing && (
         <form
           onSubmit={handleSave}
-          className="p-5 bg-[#FBE5E8]/40 border-b border-[#F4C6CF] space-y-3"
+          className="p-5 bg-[#FEF5C8]/40 border-b border-[#F6E28D] space-y-3"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
@@ -162,7 +162,7 @@ export function LocationMap({ location, onLocationUpdated }: LocationMapProps) {
                 required
                 value={landmark}
                 onChange={(e) => setLandmark(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-[#F4C6CF] bg-white text-sm text-[#49352F] focus:outline-2 focus:outline-[#964B5B]"
+                className="w-full px-3 py-2 rounded-xl border border-[#F6E28D] bg-white text-sm text-[#49352F] focus:outline-2 focus:outline-[#8F6200]"
               />
             </div>
             <div>
@@ -174,7 +174,7 @@ export function LocationMap({ location, onLocationUpdated }: LocationMapProps) {
                 required
                 value={addressText}
                 onChange={(e) => setAddressText(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-[#F4C6CF] bg-white text-sm text-[#49352F] focus:outline-2 focus:outline-[#964B5B]"
+                className="w-full px-3 py-2 rounded-xl border border-[#F6E28D] bg-white text-sm text-[#49352F] focus:outline-2 focus:outline-[#8F6200]"
               />
             </div>
             <div>
@@ -186,7 +186,7 @@ export function LocationMap({ location, onLocationUpdated }: LocationMapProps) {
                 required
                 value={latInput}
                 onChange={(e) => setLatInput(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-[#F4C6CF] bg-white text-sm font-mono text-[#49352F] focus:outline-2 focus:outline-[#964B5B]"
+                className="w-full px-3 py-2 rounded-xl border border-[#F6E28D] bg-white text-sm font-mono text-[#49352F] focus:outline-2 focus:outline-[#8F6200]"
               />
             </div>
             <div>
@@ -198,7 +198,7 @@ export function LocationMap({ location, onLocationUpdated }: LocationMapProps) {
                 required
                 value={lngInput}
                 onChange={(e) => setLngInput(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-[#F4C6CF] bg-white text-sm font-mono text-[#49352F] focus:outline-2 focus:outline-[#964B5B]"
+                className="w-full px-3 py-2 rounded-xl border border-[#F6E28D] bg-white text-sm font-mono text-[#49352F] focus:outline-2 focus:outline-[#8F6200]"
               />
             </div>
           </div>
@@ -214,7 +214,7 @@ export function LocationMap({ location, onLocationUpdated }: LocationMapProps) {
             <button
               type="submit"
               disabled={saving}
-              className="px-4 py-2 min-h-[38px] rounded-full bg-[#964B5B] text-white text-xs font-medium hover:bg-[#7D3C4A] disabled:opacity-60 transition-colors cursor-pointer"
+              className="px-4 py-2 min-h-[38px] rounded-full bg-[#8F6200] text-white text-xs font-medium hover:bg-[#744E00] disabled:opacity-60 transition-colors cursor-pointer"
             >
               {saving ? 'Saving...' : 'Save Location'}
             </button>
@@ -238,8 +238,8 @@ export function LocationMap({ location, onLocationUpdated }: LocationMapProps) {
           </APIProvider>
         </div>
       ) : (
-        <div className="h-[320px] bg-gradient-to-br from-[#FBE5E8]/70 via-[#FFF8ED] to-[#F4C6CF]/50 flex flex-col items-center justify-center p-6 text-center space-y-3">
-          <div className="w-12 h-12 rounded-full bg-white border border-[#F4C6CF] flex items-center justify-center text-[#964B5B] shadow-sm">
+        <div className="h-[320px] bg-gradient-to-br from-[#FEF5C8]/70 via-[#FFFDF2] to-[#F6E28D]/50 flex flex-col items-center justify-center p-6 text-center space-y-3">
+          <div className="w-12 h-12 rounded-full bg-white border border-[#F6E28D] flex items-center justify-center text-[#8F6200] shadow-sm">
             <MapPin className="w-6 h-6" aria-hidden="true" />
           </div>
           <div className="space-y-1 max-w-md">
