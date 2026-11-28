@@ -1,0 +1,6 @@
+{
+  "name": "Athira Hotel",
+  "description": "Welcoming fine dining, coastal and South Indian cuisine, online ordering, and instant GST invoicing at Athira Hotel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
